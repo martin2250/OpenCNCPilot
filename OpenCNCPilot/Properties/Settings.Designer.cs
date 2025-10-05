@@ -683,6 +683,17 @@ namespace OpenCNCPilot.Properties {
             }
         }
         
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool SerialPortConfirmed {
+            get {
+                return ((bool)(this["SerialPortConfirmed"]));
+            }
+            set {
+                this["SerialPortConfirmed"] = value;
+            }
+        }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

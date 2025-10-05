@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using OpenCNCPilot.Communication;
 using OpenCNCPilot.GCode;
 using OpenCNCPilot.Util;
@@ -72,8 +72,12 @@ namespace OpenCNCPilot
 			Machine_OperatingMode_Changed();
 			Machine_PositionUpdateReceived();
 
+			Loaded += (s, e) => UpdateConnectButtonState();
+
 			Properties.Settings.Default.SettingChanging += Default_SettingChanging;
+			Properties.Settings.Default.PropertyChanged += Settings_PropertyChanged;
 			FileRuntimeTimer.Tick += FileRuntimeTimer_Tick;
+			Closed += (s, e) => Properties.Settings.Default.PropertyChanged -= Settings_PropertyChanged;
 
 			machine.ProbeFinished += Machine_ProbeFinished_UserOutput;
 

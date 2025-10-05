@@ -2,6 +2,9 @@
 using OpenCNCPilot.GCode;
 using OpenCNCPilot.Util;
 using System;
+using System.Linq;
+using System.ComponentModel;
+using System.IO.Ports;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -392,6 +395,7 @@ Be aware that the affected lines will likely move when using edit functions." + 
 			ButtonDisconnect.Visibility = machine.Connected ? Visibility.Visible : Visibility.Collapsed;
 
 			ButtonSettings.IsEnabled = !machine.Connected;
+			UpdateConnectButtonState();
 		}
 
 		private void Machine_OverrideChanged()
@@ -400,6 +404,72 @@ Be aware that the affected lines will likely move when using edit functions." + 
 			RunFeedOvr.Text = $"{machine.FeedOverride}%";
 			RunRapidOvr.Text = $"{machine.RapidOverride}%";
 			RunSpindleOvr.Text = $"{machine.SpindleOverride}%";
+		}
+
+		private void Settings_PropertyChanged(object sender, PropertyChangedEventArgs e)
+		{
+			if (e.PropertyName == nameof(Properties.Settings.Default.ConnectionType) ||
+				e.PropertyName == nameof(Properties.Settings.Default.SerialPortName) ||
+				e.PropertyName == nameof(Properties.Settings.Default.EthernetIP) ||
+				e.PropertyName == nameof(Properties.Settings.Default.EthernetPort) ||
+				e.PropertyName == nameof(Properties.Settings.Default.WebSocketUri) ||
+				e.PropertyName == nameof(Properties.Settings.Default.SerialPortConfirmed))
+			{
+				UpdateConnectButtonState();
+			}
+		}
+
+		private void UpdateConnectButtonState()
+		{
+			if (ButtonConnect == null)
+				return;
+
+			bool canConnect = !machine.Connected && HasValidConnectionConfiguration();
+			ButtonConnect.IsEnabled = canConnect;
+		}
+
+		private bool HasValidConnectionConfiguration()
+		{
+			switch (Properties.Settings.Default.ConnectionType)
+			{
+				case ConnectionType.Serial:
+					return Properties.Settings.Default.SerialPortConfirmed && HasAvailableSerialPort(Properties.Settings.Default.SerialPortName);
+				case ConnectionType.Ethernet:
+					return !string.IsNullOrWhiteSpace(Properties.Settings.Default.EthernetIP)
+						&& Properties.Settings.Default.EthernetPort > 0;
+				case ConnectionType.WebSocket:
+					return IsValidWebSocketUri(Properties.Settings.Default.WebSocketUri);
+				default:
+					return false;
+			}
+		}
+
+		private static bool HasAvailableSerialPort(string portName)
+		{
+			if (string.IsNullOrWhiteSpace(portName))
+				return false;
+
+			try
+			{
+				return SerialPort.GetPortNames().Any(name => string.Equals(name, portName, StringComparison.OrdinalIgnoreCase));
+			}
+			catch
+			{
+				return false;
+			}
+		}
+
+		private static bool IsValidWebSocketUri(string uriText)
+		{
+			if (string.IsNullOrWhiteSpace(uriText))
+				return false;
+
+			Uri uri;
+			if (!Uri.TryCreate(uriText, UriKind.Absolute, out uri))
+				return false;
+
+			return string.Equals(uri.Scheme, "ws", StringComparison.OrdinalIgnoreCase) ||
+				string.Equals(uri.Scheme, "wss", StringComparison.OrdinalIgnoreCase);
 		}
 
 		private void Machine_PinStateChanged()
