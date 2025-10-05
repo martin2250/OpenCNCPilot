@@ -35,7 +35,7 @@
 							</Style.Triggers>
 						</Style>
 					</Grid.Style>
-					<ComboBox x:Name="ComboBoxSerialPort" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,5,0,0" Width="120" SelectedValuePath="Tag" SelectedValue="{util:SettingBinding SerialPortName}" DropDownOpened="ComboBoxSerialPort_DropDownOpened"/>
+					<ComboBox x:Name="ComboBoxSerialPort" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,5,0,0" Width="120" SelectedValuePath="Tag" DropDownOpened="ComboBoxSerialPort_DropDownOpened" SelectionChanged="ComboBoxSerialPort_SelectionChanged"/>
 					<Label Content="Serial Port" HorizontalAlignment="Left" Margin="135,4,0,0" VerticalAlignment="Top"/>
 
 					<TextBox Margin="10,32,0,0" Text="{util:SettingBinding SerialPortBaud}"/>
@@ -58,6 +58,22 @@
 
 					<Label Content="Port" HorizontalAlignment="Left" Margin="135,31,0,0" VerticalAlignment="Top" Height="23"/>
 					<TextBox Margin="10,6,0,0" Text="{util:SettingBinding EthernetIP}"/>
+				</Grid>
+
+				<Grid HorizontalAlignment="Left" Height="58" Margin="0,34,0,0" VerticalAlignment="Top" Width="374">
+					<Grid.Style>
+						<Style TargetType="Grid">
+							<Setter Property="Visibility" Value="Hidden"/>
+							<Style.Triggers>
+								<DataTrigger Binding="{util:SettingBinding ConnectionType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Value="WebSocket">
+									<Setter Property="Visibility" Value="Visible"/>
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</Grid.Style>
+					<TextBox Margin="10,6,0,0" Width="240" Text="{util:SettingBinding WebSocketUri}"/>
+					<Label Content="WebSocket URI" HorizontalAlignment="Left" Margin="260,5,0,0" VerticalAlignment="Top" Height="23"/>
+					<TextBlock Text="Example: ws://192.168.1.101:81/" HorizontalAlignment="Left" Margin="10,32,0,0" VerticalAlignment="Top"/>
 				</Grid>
 
 				<CheckBox Content="Reset grbl when connecting" HorizontalAlignment="Left" Margin="116,97,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding SerialPortDTR}" ToolTip="the DTR signal is used to reset grbl when the connection is established, set by default on many other gcode senders"/>
@@ -127,3 +143,4 @@
 		</TabItem>
 	</TabControl>
 </Window>
+
