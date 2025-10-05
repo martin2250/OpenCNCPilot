@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.IO.Ports;
 using System.Net.Sockets;
+using System.Net.WebSockets;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,11 +20,14 @@ namespace OpenCNCPilot.Communication
 	enum ConnectionType
 	{
 		Serial,
-		Ethernet
+		Ethernet,
+		WebSocket
 	}
 
 	class Machine
 	{
+		private static readonly TimeSpan WebSocketConnectTimeout = TimeSpan.FromSeconds(10);
+
 		public enum OperatingMode
 		{
 			Manual,
@@ -516,6 +520,35 @@ namespace OpenCNCPilot.Communication
 					}
 
 					break;
+				case ConnectionType.WebSocket:
+				try
+				{
+					Uri targetUri = new Uri(Properties.Settings.Default.WebSocketUri);
+					RaiseEvent(Info, "Connecting to " + targetUri);
+					Connection = WebSocketStream.Connect(targetUri, WebSocketConnectTimeout);
+					Connected = true;
+					RaiseEvent(Info, "Successful Connection");
+				}
+				catch (UriFormatException)
+				{
+					MessageBox.Show("Invalid WebSocket URI");
+				}
+				catch (OperationCanceledException)
+				{
+					MessageBox.Show("WebSocket connection timeout");
+				}
+				catch (WebSocketException ex)
+				{
+					MessageBox.Show("WebSocket connection failure: " + ex.Message);
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show("WebSocket connection failure: " + ex.Message);
+				}
+				break;
+
+
+
 				default:
 					throw new Exception("Invalid Connection Type");
 			}
@@ -579,6 +612,19 @@ namespace OpenCNCPilot.Communication
 					{
 						Connection.Close();
 						ClientEthernet.Close();
+					}
+					Connection = null;
+					break;
+
+				case ConnectionType.WebSocket:
+					if (Connection != null)
+					{
+						try
+						{
+							Connection.Close();
+						}
+						catch { }
+						Connection.Dispose();
 					}
 					Connection = null;
 					break;

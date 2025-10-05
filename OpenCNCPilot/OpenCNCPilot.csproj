@@ -84,6 +84,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Communication\Machine.cs" />
+    <Compile Include="Communication\WebSocketStream.cs" />
     <Compile Include="EditMacroItemWindow.xaml.cs">
       <DependentUpon>EditMacroItemWindow.xaml</DependentUpon>
     </Compile>

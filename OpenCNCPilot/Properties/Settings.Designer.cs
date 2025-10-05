@@ -673,6 +673,19 @@ namespace OpenCNCPilot.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("ws://192.168.1.101:81/")]
+        public string WebSocketUri {
+            get {
+                return ((string)(this["WebSocketUri"]));
+            }
+            set {
+                this["WebSocketUri"] = value;
+            }
+        }
+        
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Grbl")]
         public string FirmwareType {
             get {
