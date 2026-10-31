@@ -12,12 +12,19 @@
 		DragEnter="Window_DragEnter"
 		DataContext="{Binding RelativeSource={RelativeSource Self}}"
 		PreviewKeyDown="Window_PreviewKeyDown"
-		Title="{Binding WindowTitle,Mode=OneWay}" Height="{util:SettingBinding WindowHeight}" Width="{util:SettingBinding WindowWidth}" Closing="Window_Closing">
+        KeyDown="Window_KeyDown"
+		Title="{Binding WindowTitle,Mode=OneWay}" Height="1005.5" Width="1400" Closing="Window_Closing">
     <Window.Resources>
-        <ResourceDictionary Source="MainWindow.Resources.xaml"/>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="MainWindow.Resources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        </ResourceDictionary>
     </Window.Resources>
     <Grid>
-        <Grid Panel.ZIndex="1">
+        <Grid Panel.ZIndex="1" Grid.ColumnSpan="5">
             <Border Style="{StaticResource stylePanelOut}" VerticalAlignment="Top" HorizontalAlignment="Center">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
@@ -49,32 +56,39 @@
                     </StackPanel>
                 </StackPanel>
             </Border>
-            <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="0,0,0,-608">
                 <Border Style="{StaticResource stylePanelOut}">
-                    <Expander Header="File" Width="Auto" IsExpanded="{util:SettingBinding FileExpanderOpen}">
-                        <!--<Grid Width="230" Height="260">     --> <!-- increased the listbox width in order to make long lines readable, deHarro, 2023-10-04 -->
+                    <Expander x:Name="ExpanderFile" Header="File" Width="Auto" IsExpanded="{util:SettingBinding FileExpanderOpen}">
                         <Grid Height="260">
-                            <Grid.ColumnDefinitions> <!-- made listbox width adapt to line length, deHarro, 2024-08-27 -->
-                                <ColumnDefinition Width="Auto" MinWidth="189"/>
-                                <ColumnDefinition Width="0"/>
+                            <Grid.ColumnDefinitions>
+                                <!-- made listbox width adapt to line length, deHarro, 2024-08-27 -->
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Button Name="ButtonFileOpen" Click="ButtonOpen_Click" Content="Open" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="5,5,0,0" VerticalAlignment="Top" Width="38"/>
-                            <Button Name="ButtonFileSave" Click="ButtonSave_Click" Content="Save" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="48,5,0,0" VerticalAlignment="Top" Width="34"/>
-                            <Button Name="ButtonFileClear" Click="ButtonClear_Click" Content="Clear" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="87,5,0,0" VerticalAlignment="Top" Width="36"/>
-                            <TextBlock  VerticalAlignment="Top" Margin="128,9,0,0" Height="16">
-								<Run Name="RunFilePosition" Text="0"/>
-								<Run Text="/"/>
-								<Run Name="RunFileLength"  Text="0"/>
-                            </TextBlock>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="5,5,0,0" Grid.ColumnSpan="3">
+                                <Button Name="ButtonFileOpen" Click="ButtonOpen_Click" Content="Open" Style="{StaticResource styleButton}" Margin="0,0,0,0"  Padding="3,0"/>
+                                <Button Name="ButtonFileSave" Click="ButtonSave_Click" Content="Save" Style="{StaticResource styleButton}" Margin="4,0,0,0" Padding="3,0"/>
+                                <Button Name="ButtonFileClear" Click="ButtonClear_Click" Content="Clear" Style="{StaticResource styleButton}" Margin="4,0,0,0" Padding="3,0"/>
+                                <Button Name="ButtonFileAdd" Click="ButtonAddLayer_Click" IsEnabled="False" Content="Add Layer" Style="{StaticResource styleButton}" Margin="4,0,0,0" Padding="5,0" ToolTip="Load additional layers from disk and superimpose them with already loaded layers."/>
+                                <Button Name="ButtonReloadAll" Click="ButtonReloadAll_Click" IsEnabled="False" Content="Reload" Style="{StaticResource styleButton}" Margin="4,0,0,0" Padding="5,0" ToolTip="Reload all files from disk."/>
 
-                            <ListView Name="ListViewFile"  Margin="0,33,0,50" ScrollViewer.HorizontalScrollBarVisibility="Auto" Background="Transparent"/> <!-- activate horizontal scrollbar in order to make long lines readable, deHarro, 2023-10-04 -->
+                                <TextBlock Margin="8,4,0,0" VerticalAlignment="Center">
+                                    <Run Name="RunFilePosition" Text="0"/>
+                                    <Run Text="/"/>
+                                    <Run Name="RunFileLength"  Text="0"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <ListView Name="ListViewFile" Margin="5,37,0,53" ScrollViewer.HorizontalScrollBarVisibility="Auto" Background="Transparent" Grid.ColumnSpan="3"/>
 
-                            <Button Name="ButtonFileStart" Click="ButtonFileStart_Click" Content="Start" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="5,0,0,25" Height="23" VerticalAlignment="Bottom" Width="33"/>
-                            <Button Name="ButtonFilePause" Click="ButtonFilePause_Click" Content="Pause" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="48,0,0,25" Height="23" VerticalAlignment="Bottom" Width="40"/>
-                            <Button Name="ButtonFileGoto" Click="ButtonFileGoto_Click" Content="Go To" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="93,0,0,25" Height="23" VerticalAlignment="Bottom" Width="40"/>
-                            <CheckBox Name="CheckBoxPauseOnM0" Content="Pause" ToolTip="Pause the Program on M0/M1/M30" IsChecked="{util:SettingBinding PauseFileOnHold}" HorizontalAlignment="Left" Margin="138,0,0,20" Height="23" VerticalAlignment="Bottom" Width="51"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="5,5,0,5" Grid.ColumnSpan="3">
+                                <Button Name="ButtonFileStart" Click="ButtonFileStart_Click" Content="Start" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="0,0,5,20" Height="23" VerticalAlignment="Bottom" Width="33" Grid.ColumnSpan="2"/>
+                                <Button Name="ButtonFilePause" Click="ButtonFilePause_Click" Content="Pause" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="0,0,5,20" Height="23" VerticalAlignment="Bottom" Width="40" Grid.Column="1"/>
+                                <Button Name="ButtonFileGoto" Click="ButtonFileGoto_Click" Content="Go To" Style="{StaticResource styleButton}" HorizontalAlignment="Left" Margin="0,0,5,20" Height="23" VerticalAlignment="Bottom" Width="40" Grid.Column="1"/>
+                                <CheckBox Name="CheckBoxPauseOnM0" Content="Pause" ToolTip="Pause the Program on M0/M1/M30" IsChecked="{util:SettingBinding PauseFileOnHold}" HorizontalAlignment="Left" Margin="0,0,5,15" Height="23" VerticalAlignment="Bottom" Width="51" Grid.Column="1"/>
 
-                            <TextBlock  VerticalAlignment="Bottom" Margin="10,0,0,4" HorizontalAlignment="Left" Height="16" Width="150">
+                            </StackPanel>
+
+                            <TextBlock  VerticalAlignment="Bottom" Margin="2,0,0,4" HorizontalAlignment="Left" Height="16" Width="150" Grid.ColumnSpan="2" Grid.Column="1">
 								<Run Text="Runtime:"/>
 								<Run Name="RunFileRunTime" Text="00:00:00"/>
 								<Run Text="/"/>
@@ -83,6 +97,81 @@
                         </Grid>
                     </Expander>
                 </Border>
+
+                <Border Name="LayerPanel" 
+        Style="{StaticResource stylePanelOut}" 
+        Visibility="Collapsed"
+        HorizontalAlignment="Left">
+                    <Expander Style="{StaticResource {x:Type Expander}}"
+              IsExpanded="True"
+              HorizontalAlignment="Left">
+                        <Expander.Header>
+                            <Grid HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0"
+                           Text="Combined Files (Layer)" 
+                           VerticalAlignment="Center" 
+                           FontWeight="Bold"
+                           Margin="0,0,10,0" />
+                                <Button Grid.Column="1"
+                        Content="🔄" 
+                        Click="ButtonReloadAll_Click" 
+                        Width="23" Height="21" 
+                        FontSize="14" 
+                        Padding="0"
+                        ToolTip="Reload all files from disk"
+                        Background="#F0F0F0" />
+                            </Grid>
+                        </Expander.Header>
+
+                        <ItemsControl Name="ListViewLayers" Margin="5,2,5,5">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="22" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="16" />
+                                            <ColumnDefinition Width="16" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <CheckBox IsChecked="{Binding IsActive}" 
+                                            Click="LayerCheckBox_Click" 
+                                            VerticalAlignment="Center" 
+                                            Margin="2,0,0,0"/>
+                                        <TextBlock Grid.Column="1" 
+                                           Text="{Binding Name}" 
+                                           VerticalAlignment="Center" 
+                                           FontSize="10.5" 
+                                           Margin="2,0,5,0" />
+                                        <Button Grid.Column="2" Content="▲" 
+                                            Click="ButtonMoveLayerUp_Click" 
+                                            IsEnabled="{Binding IsNotFirst}"
+                                            FontSize="6" Width="14" Height="14" 
+                                            Padding="0" Margin="0" 
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Background="#F0F0F0" />
+
+                                        <Button Grid.Column="3" Content="▼" 
+                                            Click="ButtonMoveLayerDown_Click" 
+                                            IsEnabled="{Binding IsNotLast}"
+                                            FontSize="6" Width="14" Height="14" 
+                                            Padding="0" Margin="0" 
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Background="#F0F0F0" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Expander>
+                </Border>
+
                 <Border Style="{StaticResource stylePanelOut}">
                     <Expander Header="Edit" IsExpanded="{util:SettingBinding EditExpanderOpen}">
                         <WrapPanel Width="180">
@@ -306,13 +395,140 @@
 								<Hyperlink RequestNavigate="Hyperlink_RequestNavigate" NavigateUri="https://github.com/martin2250/OpenCNCPilot">Project Page</Hyperlink>
 								<Hyperlink RequestNavigate="Hyperlink_RequestNavigate" NavigateUri="https://github.com/martin2250/OpenCNCPilot/issues">Help</Hyperlink>
                             </TextBlock>
+
+                            <Grid FlowDirection="LeftToRight" Margin="5,5,10,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <TextBlock FontSize="10">
+                                        <Hyperlink RequestNavigate="Hyperlink_RequestNavigate" NavigateUri="https://github.com/deHarro/OpenCNCPilot" TextDecorations="None">Mod: deHarro</Hyperlink>
+                                    </TextBlock>
+
+                                    <TextBlock Text=" - v1.16, 2026-10-18" 
+                                       Foreground="Gray" 
+                                       FontSize="10" />
+                                </StackPanel>
+
+                                <Grid.ToolTip>
+                                    <ToolTip FlowDirection="LeftToRight">
+                                        <TextBlock FontSize="10">
+                                            <StackPanel Margin="3">
+                                                <TextBlock Text="Version History:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                                <TextBlock Text="v1.1: Implement Joystick-Jogging"/>
+                                                <TextBlock Text="v1.2: Layer-Stacking"/>
+                                                <TextBlock Text="v1.3: GCode-Filter"/>
+                                                <TextBlock Text="v1.4: Sort Layerlist"/>
+                                                <TextBlock Text="v1.5: Reload Files/Layers"/>
+                                                <TextBlock Text="v1.6: Distance in Viewport"/>
+                                                <TextBlock Text="v1.7: Jump to G-Code line, Distances corrected, added markers"/>
+                                                <TextBlock Text="v1.8: Fix Rotate Origin, fix Lay-Flat"/>
+                                                <TextBlock Text="v1.9: Save Viewport Orientation in Settings and set Design accordingly"/>
+                                                <TextBlock Text="v1.10: Fix Viewport Rotation logic and synchronization timing"/>
+                                                <TextBlock Text="v1.11: Fix display of Limit and Probe notifications"/>
+                                                <TextBlock Text="v1.12: Fix 'new CH340 driver' problem"/>
+                                                <TextBlock Text="v1.13: Add 'Special Probing' for sideways probing and milling curved walls"/>
+                                                <TextBlock Text="v1.14: Implement GamePad-Jogging, get MaxFeeds from GRBL, add Visuals for Gamepad+Joystick"/>
+                                                <TextBlock Text="v1.15: Open add_layer dialog in the same directory as the initial g-code file"/>
+                                                <TextBlock Text="v1.16: 'Inspection + Measurement' and 'Lay Flat' change Camera to orthogonal View"/>
+                                            </StackPanel>
+                                        </TextBlock>
+                                    </ToolTip>
+                                </Grid.ToolTip>
+                            </Grid>
                         </StackPanel>
                     </Expander>
                 </Border>
+
+                <Border Style="{StaticResource stylePanelOut}">
+                        <Expander Header="Inspection &amp; Measurement" 
+                        x:Name="ExpanderMeasurement" 
+                        IsExpanded="{util:SettingBinding MeasureExpanderOpen}"
+                        Margin="2" 
+                        FlowDirection="LeftToRight"
+                        Expanded="ExpanderMeasure_Expanded" 
+                        Collapsed="ExpanderMeasure_Collapsed"
+                        HorizontalContentAlignment="Stretch">
+
+                        <StackPanel Margin="5">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ToggleButton x:Name="BtnLinkToFile" Background="Transparent"
+                                    Content="Link G-Code" 
+                                    Click="BtnLinkToFile_Click" 
+                                    Margin="0,0,2,0" 
+                                    ToolTip="Aktiviert Zeilen-Mapping und Lay-Flat"/>
+
+                                <ToggleButton x:Name="BtnMeasure" Background="Transparent"
+                                    Grid.Column="1"
+                                    Content="Measure" 
+                                    Click="BtnMeasure_Click" 
+                                    Margin="2,0,0,0" 
+                                    ToolTip="Abstände zwischen Punkten messen"/>
+                            </Grid>
+
+                            <Separator Margin="0,8,0,5" Background="#CCC"/>
+
+                            <StackPanel>
+                                <Label Content="Current / Picked Position:" Padding="0,2" FontSize="10" Foreground="#555"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtPickedCoords" 
+                         Text="X: 0.000 Y: 0.000" 
+                         IsReadOnly="True" 
+                         FontFamily="Consolas"
+                         Background="#F8F8F8" 
+                         VerticalContentAlignment="Center"
+                         Padding="3"/>
+                                    <Button Grid.Column="1" 
+                        Content="Copy" 
+                        Width="40" 
+                        Margin="2,0,0,0" 
+                        Click="BtnCopyCoords_Click" 
+                        FontSize="10"/>
+                                </Grid>
+
+                                <Label Content="Calculated Distance:" Padding="0,5,0,2" FontSize="10" Foreground="#555"/>
+                                <TextBox x:Name="TxtDistance" 
+                     Text="---" 
+                     IsReadOnly="True" 
+                     FontFamily="Consolas"
+                     Background="#F8F8F8" 
+                     Padding="3"/>
+
+                                <Button x:Name="BtnSendToManual" 
+                    Content="Send to Manual Command" 
+                    Click="BtnSendToManual_Click" 
+                    Margin="0,8,0,2" 
+                    Height="28"
+                    FontWeight="Bold"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Expander>
+                </Border>
+
+
                 <Border Style="{StaticResource stylePanelOut}">
                     <Expander Header="Debug" IsExpanded="{util:SettingBinding DebugExpanderOpen}">
                         <StackPanel HorizontalAlignment="Left" Margin="0,0,0,5">
-                            <CheckBox Content="Show Status Messages" IsChecked="{util:SettingBinding ShowStatusLines}" Margin="10,0,0,0"/>
+                            <!--deHarro, 2024-09-12-->
+                            <CheckBox Content="Show Status Messages" IsChecked="{util:SettingBinding ShowStatusLines}" FlowDirection="RightToLeft" Margin="10,10,0,5">
+                                <CheckBox.Resources>
+                                    <Style TargetType="{x:Type Path}">
+                                        <Setter Property="FlowDirection" Value="LeftToRight" />
+                                    </Style>
+                                </CheckBox.Resources>
+                            </CheckBox>
                             <StackPanel Orientation="Horizontal">
                                 <TextBox Text="{util:SettingBinding ConsoleFadeTime}" VerticalContentAlignment="Center" Width="40" Margin="10,3,0,3"/>
                                 <Label Content="Console Fade Time (s)" FlowDirection="LeftToRight"/>
@@ -320,11 +536,117 @@
                             <Button Style="{StaticResource styleButton}" Content="Save Viewport Orientation" HorizontalAlignment="Left" Margin="10,3,0,0" Click="ButtonSaveViewport_Click" ToolTip="Save viewport orientation, persistent across restarts "/>
                             <Button Style="{StaticResource styleButton}" Content="Restore Viewport" HorizontalAlignment="Left" Margin="10,5,0,0" Click="ButtonRestoreViewport_Click" ToolTip="Restore viewport from settings"/>
                             <Button Style="{StaticResource styleButton}" Content="Reset 3D Viewport" HorizontalAlignment="Left" Margin="10,5,0,0" Click="ButtonResetViewport_Click" ToolTip="Restore viewport to factory default"/>
-                            <Button Style="{StaticResource styleButton}" Content="Lay flat 3D Viewport" HorizontalAlignment="Left" Margin="10,5,0,0" Click="ButtonLayFlatViewport_Click" ToolTip="Restore viewport to centered from top"/>
-                            <!-- deHarro, 2024-08-23 -->
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource styleButton}" Content="Lay flat 3D Viewport" HorizontalAlignment="Left" Margin="10,5,0,0" Click="ButtonLayFlatViewport_Click" ToolTip="Restore viewport to centered from top"/>
+                                <!-- deHarro, 2024-08-23 -->
+                                <Button Style="{StaticResource styleButton}" Content="RO" HorizontalAlignment="Left" Margin="10,5,0,0" Click="ButtonRotateOrigin_Click">
+                                    <Button.ToolTip>
+                                        <TextBlock FlowDirection="LeftToRight">
+                                            Rotate origin to match orientation of mill.
+                                            <LineBreak />
+                                            Don't forget to rotate design to lay between the origins X/Y arrows! Use RotateCW (Edit box).
+                                        </TextBlock>
+                                    </Button.ToolTip>
+                                </Button>
+                            </StackPanel>
+                            <CheckBox Content="Show View Cube" IsChecked="{util:SettingBinding ShowViewCube}" FlowDirection="RightToLeft" Margin="10,10,0,0">
+                                <CheckBox.Resources>
+                                    <Style TargetType="{x:Type Path}">
+                                        <Setter Property="FlowDirection" Value="LeftToRight" />
+                                    </Style>
+                                </CheckBox.Resources>
+                            </CheckBox>
+                            <CheckBox Content="Show Camera Info" IsChecked="{util:SettingBinding ShowCameraInfo}" FlowDirection="RightToLeft" Margin="10,5,0,5">
+                                <CheckBox.Resources>
+                                    <Style TargetType="{x:Type Path}">
+                                        <Setter Property="FlowDirection" Value="LeftToRight" />
+                                    </Style>
+                                </CheckBox.Resources>
+                            </CheckBox>
                         </StackPanel>
                     </Expander>
                 </Border>
+<!--Visibility="{util:SettingBinding ShowDKWModule, Converter={StaticResource BoolToVis}}"-->
+                <Border Style="{StaticResource stylePanelOut}" Visibility="{util:SettingBinding ShowDKWModule, Converter={StaticResource BoolToVis}}" >
+                    <Expander Header="Special Probing &amp; Milling" IsExpanded="{util:SettingBinding DKWExpanderOpen}">
+                            <StackPanel HorizontalAlignment="Left" Margin="10,5,5,5">
+                            <Grid Margin="0,3,0,5">
+                                <Grid.ColumnDefinitions  >
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Button x:Name="btnSetStart"        Content="Set Start" Click="OnSetStart" Grid.Column="1" Grid.Row="0" Margin="1"/>
+                                <Button x:Name="btnSetMid"          Content="Set Mid"   Click="OnSetMid"   Grid.Column="1" Grid.Row="1" Margin="1" IsEnabled="False"/>
+                                <Button x:Name="btnSetEnd"          Content="Set End"   Click="OnSetEnd"   Grid.Column="1" Grid.Row="2" Margin="1" IsEnabled="False"/>
+                                <CheckBox x:Name="chkDKWTestMode"   Content="Simu"                         Grid.Column="0" Grid.Row="2" Margin="1" IsEnabled="True"
+                                    IsChecked="{util:SettingBinding ProbeSimulation}" 
+                                    VerticalAlignment="Center" FlowDirection="RightToLeft" >
+                                    <CheckBox.Resources>
+                                        <Style TargetType="{x:Type Path}">
+                                            <Setter Property="FlowDirection" Value="LeftToRight" />
+                                        </Style>
+                                    </CheckBox.Resources>
+                                </CheckBox>
+                                <Button Content="Set Ref-Z" Grid.Column="0  " Grid.Row="0" 
+                                Margin="1" Background="LightBlue" Click="OnSetRefZ"/>
+                            </Grid>
+
+                            <Separator Margin="0,5,0,0"/>
+
+                            <Label Content="Following Values in [mm]" FlowDirection="LeftToRight" HorizontalContentAlignment="Right" Foreground="Gray"  Margin="1"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0">
+                                <TextBox x:Name="txtWallRemoval" 
+                                    Text="{util:SettingBinding DKWWallRemoval, UpdateSourceTrigger=LostFocus}" 
+                                    HorizontalContentAlignment="Center" Width="40" VerticalAlignment="Center" Margin="1"/>
+                                <Label Content="Wall Removal:"  FlowDirection="LeftToRight" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0">
+                                <TextBox x:Name="txtStepover" 
+                                    Text="{util:SettingBinding DKWStepOverH, UpdateSourceTrigger=LostFocus}"  
+                                    HorizontalContentAlignment="Center" Width="40" VerticalAlignment="Center" Margin="1"/>
+                                <Label Content="Horizontal Stepsize:" FlowDirection="LeftToRight" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0">
+                                <TextBox x:Name="txtStepdown" 
+                                    Text="{util:SettingBinding DKWStepDownV, UpdateSourceTrigger=LostFocus}"  
+                                    HorizontalContentAlignment="Center"  Width="40" VerticalAlignment="Center" Margin="1"/>
+                                <Label Content="Vertical Stepsize:" FlowDirection="LeftToRight" />
+                           </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="1,1,0,5">
+                                <TextBox x:Name="txtProbeDiam" Text="{util:SettingBinding DKWProbeDiameter, UpdateSourceTrigger=LostFocus}" Width="40" VerticalAlignment="Center" Margin="0" HorizontalContentAlignment="Center"  />
+                                <Label Content="Taster-Ø:" Width="57" FlowDirection="LeftToRight"/>
+                                <TextBox x:Name="txtMillDiam" Text="{util:SettingBinding DKWMillDiameter, UpdateSourceTrigger=LostFocus}" Width="40" VerticalAlignment="Center" HorizontalContentAlignment="Center" />
+                                <Label Content="Fräser-Ø:" Width="60" FlowDirection="LeftToRight"/>
+                            </StackPanel>
+
+                            <Separator Margin="0,1,0,8"/>
+
+                            <Button x:Name="btnStartAutoProbe" Content="START AUTO-PROBE" Click="OnStartAutoProbe" Height="30" FontWeight="Bold"  IsEnabled="False" Margin="1,1,1,5" />
+                            <Button x:Name="btnStartMilling" Content="START MILLING" Click="OnStartMilling" Height="30"  IsEnabled="False" Margin="1,1,1,5" />
+
+                            <Separator Margin="0,0,0,5"/>
+
+                                <TextBlock x:Name="textDKWStatus" 
+                                   Text="Status: Bereit" 
+                                   Margin="0,5,0,10" 
+                                   FontSize="12" 
+                                   Foreground="Black" 
+                                   HorizontalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        </Expander>
+                </Border>
+
             </StackPanel>
 
             <ListBox Name="ListBoxHistory" HorizontalContentAlignment="Right"  HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
@@ -341,7 +663,15 @@
             <Label Name="LabelStateLimitY" Content="LimitY" FontWeight="ExtraBold" FontSize="40" Foreground="Red" Visibility="Collapsed"/>
             <Label Name="LabelStateLimitZ" Content="LimitZ" FontWeight="ExtraBold" FontSize="40" Foreground="Red" Visibility="Collapsed"/>
         </StackPanel>
-        <h:HelixViewport3D Name="viewport" ShowViewCube="False" Panel.ZIndex="0" PreviewKeyDown="viewport_PreviewKeyDown" Grid.ColumnSpan="2" ZoomAroundMouseDownPoint="true">
+        <h:HelixViewport3D Name="viewport" 
+                   MouseDown="viewport_MouseDown" 
+                   CameraChanged="viewport_CameraChanged"
+                   ShowCameraInfo="{util:SettingBinding ShowCameraInfo}" 
+                   ShowViewCube="{util:SettingBinding ShowViewCube}" 
+                   Panel.ZIndex="0" 
+                   PreviewKeyDown="viewport_PreviewKeyDown" 
+                   Grid.ColumnSpan="5" 
+                   ZoomAroundMouseDownPoint="true">
             <h:HelixViewport3D.Camera>
                 <PerspectiveCamera
 					Position="50, -150, 250"
@@ -354,7 +684,12 @@
             <h:LinesVisual3D Thickness="0.5" Color="Gray" x:Name="ModelRapid"/>
             <h:LinesVisual3D Thickness="1" Color="Black" x:Name="ModelLine"/>
             <h:LinesVisual3D Thickness="1" Color="Blue" x:Name="ModelArc"/>
+            <h:LinesVisual3D x:Name="DKWArcPreview" Color="Lime" Thickness="3"/>
             <h:ArrowVisual3D x:Name="ModelTool" Direction="0,0,-10"/>
+            <h:PointsVisual3D x:Name="DKWStartPoint" Color="Red" Size="10"/>
+            <h:PointsVisual3D x:Name="DKWMidPoint" Color="Yellow" Size="10"/>
+            <h:PointsVisual3D x:Name="DKWEndPoint" Color="Lime" Size="10"/>
+            <h:PointsVisual3D x:Name="DKWMeasuredPoints" Color="Cyan" Size="5"/>
             <h:GridLinesVisual3D
                 x:Name="ModelGrid"
 				Width="500" Length="500" 
@@ -397,5 +732,18 @@
                 </h:QuadVisual3D.BackMaterial>
             </h:QuadVisual3D>
         </h:HelixViewport3D>
+        <Grid x:Name="GamepadOverlay" HorizontalAlignment="Right" VerticalAlignment="Bottom"  Margin="0,0,30,220" Width="40" Height="40" Visibility="Collapsed">
+            <Ellipse Fill="#88000000" />
+
+            <Ellipse x:Name="GamepadRing" Stroke="Red" StrokeThickness="4" Fill="Transparent" />
+
+            <Path Fill="White" Stretch="Uniform" Margin="12" Data="M21,9A2,2 0 0,0 19,7H5A2,2 0 0,0 3,9V13A2,2 0 0,0 5,15H19A2,2 0 0,0 21,13V9 M8,13H6V11H4V9H6V7H8V9H10V11H8V13 M14.5,12A1.5,1.5 0 0,1 13,10.5A1.5,1.5 0 0,1 14.5,9A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 14.5,12 M17.5,10A1.5,1.5 0 0,1 16,8.5A1.5,1.5 0 0,1 17.5,7A1.5,1.5 0 0,1 19,8.5A1.5,1.5 0 0,1 17.5,10Z" />
+        </Grid>
+        <Grid x:Name="JoystickOverlay" Panel.ZIndex="999" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,30,220" Width="40" Height="40" Visibility="Collapsed">
+            <Ellipse x:Name="JoystickRing" Stroke="Red" StrokeThickness="4" Fill="#88000000" />
+
+            <Path Fill="White" Stretch="Uniform" Margin="14" 
+                  Data="M6,17H18A2,2 0 0,1 20,19V20H4V19A2,2 0 0,1 6,17M12,2A3,3 0 0,1 15,5A3,3 0 0,1 12,8A3,3 0 0,1 9,5A3,3 0 0,1 12,2M11,9H13V16H11V9Z" />
+        </Grid>
     </Grid>
 </Window>

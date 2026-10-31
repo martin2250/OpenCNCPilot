@@ -301,3 +301,5 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+OpenCNCPilot/Communication/JoystickService_alt_aufheben.cs
+OpenCNCPilot/App.config.bak

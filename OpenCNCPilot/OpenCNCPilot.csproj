@@ -83,7 +83,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Communication\GamePadService.cs" />
+    <Compile Include="Communication\JoystickService.cs" />
     <Compile Include="Communication\Machine.cs" />
+    <Compile Include="Util\DKWHandler.cs" />
     <Compile Include="EditMacroItemWindow.xaml.cs">
       <DependentUpon>EditMacroItemWindow.xaml</DependentUpon>
     </Compile>

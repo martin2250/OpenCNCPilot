@@ -1,4 +1,4 @@
-<Window x:Class="OpenCNCPilot.SettingsWindow"
+﻿<Window x:Class="OpenCNCPilot.SettingsWindow"
 		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -7,123 +7,204 @@
 		xmlns:util="clr-namespace:OpenCNCPilot.Util"
 		xmlns:sys="clr-namespace:System;assembly=mscorlib"
 		mc:Ignorable="d"
-		Title="SettingsWindow" Height="310" Width="390" Closed="Window_Closed" ResizeMode="NoResize">
-	<Window.Resources>
-		<Style TargetType="TextBox">
-			<Setter Property="VerticalContentAlignment" Value="Center"/>
-			<Setter Property="HorizontalContentAlignment" Value="Right"/>
-			<Setter Property="HorizontalAlignment" Value="Left"/>
-			<Setter Property="VerticalAlignment" Value="Top"/>
-			<Setter Property="Height" Value="23"/>
-			<Setter Property="Width" Value="120"/>
-		</Style>
-	</Window.Resources>
-	<TabControl>
-		<TabItem Header="Connection">
-			<Grid>
-				<Label Content="Connection Type" HorizontalAlignment="Left" Margin="134,3,0,0" VerticalAlignment="Top"/>
-				<ComboBox x:Name="comboBoxConnectionType" Margin="10,4,0,0" Width="120" VerticalAlignment="Top" HorizontalAlignment="Left" SelectedValue="{util:SettingBinding ConnectionType}"/>
+		Title="SettingsWindow" Height="435" Width="390" Closed="Window_Closed" ResizeMode="NoResize">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Height" Value="23"/>
+            <Setter Property="Width" Value="120"/>
+        </Style>
+    </Window.Resources>
+    <TabControl>
+        <TabItem Header="Connection">
+            <Grid>
+                <Label Content="Connection Type" HorizontalAlignment="Left" Margin="134,3,0,0" VerticalAlignment="Top"/>
+                <ComboBox x:Name="comboBoxConnectionType" Margin="10,4,0,0" Width="120" VerticalAlignment="Top" HorizontalAlignment="Left" SelectedValue="{util:SettingBinding ConnectionType}"/>
 
-				<Grid HorizontalAlignment="Left" Height="58" Margin="0,34,0,0" VerticalAlignment="Top" Width="374">
-					<Grid.Style>
-						<Style TargetType="Grid">
-							<Setter Property="Visibility" Value="Hidden"/>
-							<Style.Triggers>
-								<DataTrigger Binding="{util:SettingBinding ConnectionType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Value="Serial">
-									<Setter Property="Visibility" Value="Visible"/>
-								</DataTrigger>
-							</Style.Triggers>
-						</Style>
-					</Grid.Style>
-					<ComboBox x:Name="ComboBoxSerialPort" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,5,0,0" Width="120" SelectedValuePath="Tag" SelectedValue="{util:SettingBinding SerialPortName}" DropDownOpened="ComboBoxSerialPort_DropDownOpened"/>
-					<Label Content="Serial Port" HorizontalAlignment="Left" Margin="135,4,0,0" VerticalAlignment="Top"/>
+                <Grid HorizontalAlignment="Left" Height="188" Margin="0,31,0,0" VerticalAlignment="Top" Width="374">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{util:SettingBinding ConnectionType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Value="Serial">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <ComboBox x:Name="ComboBoxSerialPort" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,5,0,0" Width="120" SelectedValuePath="Tag" SelectedValue="{util:SettingBinding SerialPortName}" DropDownOpened="ComboBoxSerialPort_DropDownOpened"/>
+                    <Label Content="Serial Port (GRBL)" HorizontalAlignment="Left" Margin="135,4,0,0" VerticalAlignment="Top"/>
 
-					<TextBox Margin="10,32,0,0" Text="{util:SettingBinding SerialPortBaud}"/>
-					<Label Content="BaudRate" HorizontalAlignment="Left" Margin="135,31,0,0" VerticalAlignment="Top"/>
-				</Grid>
+                    <TextBox Margin="10,32,0,0" Text="{util:SettingBinding SerialPortBaud}"/>
+                    <Label Content="GRBL BaudRate" HorizontalAlignment="Left" Margin="135,31,0,0" VerticalAlignment="Top"/>
 
-				<Grid HorizontalAlignment="Left" Height="58" Margin="0,34,0,0" VerticalAlignment="Top" Width="374">
-					<Grid.Style>
-						<Style TargetType="Grid">
-							<Setter Property="Visibility" Value="Hidden"/>
-							<Style.Triggers>
-								<DataTrigger Binding="{util:SettingBinding ConnectionType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Value="Ethernet">
-									<Setter Property="Visibility" Value="Visible"/>
-								</DataTrigger>
-							</Style.Triggers>
-						</Style>
-					</Grid.Style>
-					<Label Content="IP" HorizontalAlignment="Left" Margin="135,5,0,0" VerticalAlignment="Top" Height="23"/>
-					<TextBox Margin="10,32,0,0" Text="{util:SettingBinding EthernetPort}"/>
+                    <CheckBox Content="use USB Gamepad (XInput)" HorizontalAlignment="Left" Margin="10,86,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding UseXInputGamePad}"/>
 
-					<Label Content="Port" HorizontalAlignment="Left" Margin="135,31,0,0" VerticalAlignment="Top" Height="23"/>
-					<TextBox Margin="10,6,0,0" Text="{util:SettingBinding EthernetIP}"/>
-				</Grid>
+                    <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,105,0,0" Width="374" Height="65">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{util:SettingBinding UseXInputGamePad}" Value="True">
+                                        <Setter Property="IsEnabled" Value="False"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
 
-				<CheckBox Content="Reset grbl when connecting" HorizontalAlignment="Left" Margin="116,97,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding SerialPortDTR}" ToolTip="the DTR signal is used to reset grbl when the connection is established, set by default on many other gcode senders"/>
+                        <ComboBox x:Name="ComboBoxJoystickPort" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,6,0,0" Width="120" SelectedValuePath="Tag" SelectedValue="{util:SettingBinding JoystickPort}" DropDownOpened="ComboBoxSerialPort_DropDownOpened"/>
+                        <Label Content="Serial Port (Joystick)" HorizontalAlignment="Left" Margin="135,5,0,0" VerticalAlignment="Top"/>
 
-				<TextBox Margin="10,118,0,0" Text="{util:SettingBinding ControllerBufferSize}"/>
-				<Label Content="Controller Buffer" HorizontalAlignment="Left" Margin="135,117,0,0" VerticalAlignment="Top"/>
+                        <TextBox Margin="10,33,0,0" Text="{util:SettingBinding JoystickBaudrate}"/>
+                        <Label Content="Joystick BaudRate" HorizontalAlignment="Left" Margin="135,32,0,0" VerticalAlignment="Top"/>
+                    </Grid>
+                </Grid>
 
-				<TextBox Margin="10,146,0,0" Text="{util:SettingBinding StatusPollInterval}"/>
-				<Label Content="Status Poll Interval (ms)" HorizontalAlignment="Left" Margin="135,145,0,0" VerticalAlignment="Top"/>
+                <Grid HorizontalAlignment="Left" Height="58" Margin="0,34,0,0" VerticalAlignment="Top" Width="374">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{util:SettingBinding ConnectionType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Value="Ethernet">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Label Content="IP" HorizontalAlignment="Left" Margin="135,5,0,0" VerticalAlignment="Top" Height="23"/>
+                    <TextBox Margin="10,32,0,0" Text="{util:SettingBinding EthernetPort}"/>
 
-				<CheckBox Content="Log traffic to file" HorizontalAlignment="Left" Margin="116,174,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding LogTraffic}" ToolTip="Restart required to take effect"/>
-				<CheckBox Content="Ignore Additional Axes in Status Messages" HorizontalAlignment="Left" Margin="116,194,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding IgnoreAdditionalAxes}" ToolTip="Compatibility with custom GRBL versions which report 4+ axes in status reports"/>
+                    <Label Content="Port" HorizontalAlignment="Left" Margin="135,31,0,0" VerticalAlignment="Top" Height="23"/>
+                    <TextBox Margin="10,6,0,0" Text="{util:SettingBinding EthernetIP}"/>
+                </Grid>
 
-				<Label Content="Board firmware" HorizontalAlignment="Left" Margin="135,212,0,0" VerticalAlignment="Top"/>
-				<ComboBox x:Name="FirmwareType" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="10,214,0,0"  SelectedItem="{util:SettingBinding FirmwareType}" SelectionChanged="FirmwareType_SelectionChanged">
-					<sys:String>Grbl</sys:String>
-					<sys:String>uCNC</sys:String>
-				</ComboBox>
-			</Grid>
-		</TabItem>
+                <CheckBox Content="Reset grbl when connecting" HorizontalAlignment="Left" Margin="116,92,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding SerialPortDTR}" ToolTip="the DTR signal is used to reset grbl when the connection is established, set by default on many other gcode senders" Height="15"/>
 
-		<TabItem Header="Viewport">
-			<Grid>
-				<TextBox Margin="10,10,0,0" Text="{util:SettingBinding ViewportArcSplit}"/>
-				<Label Content="preview arc segment length (mm)" HorizontalAlignment="Left" Margin="135,9,0,0" VerticalAlignment="Top" Height="26" Width="188"/>
+                <TextBox Margin="10,225,0,0" Text="{util:SettingBinding ControllerBufferSize}"/>
+                <Label Content="Controller Buffer" HorizontalAlignment="Left" Margin="135,224,0,0" VerticalAlignment="Top"/>
 
-				<TextBox Margin="10,38,0,0" Text="{util:SettingBinding HeightMapOpacity}"/>
-				<Label Content="height map opacity (0.0 - 1.0)" HorizontalAlignment="Left" Margin="135,37,0,0" VerticalAlignment="Top" Height="26" Width="165"/>
+                <TextBox Margin="10,253,0,0" Text="{util:SettingBinding StatusPollInterval}"/>
+                <Label Content="Status Poll Interval (ms)" HorizontalAlignment="Left" Margin="135,252,0,0" VerticalAlignment="Top"/>
 
-				<TextBox Margin="10,66,0,0" Text="{util:SettingBinding GridThickness}"/>
-				<Label Content="grid thickness (0.1 default)" HorizontalAlignment="Left" Margin="135,65,0,0" VerticalAlignment="Top" Height="26" Width="165"/>
+                <CheckBox Content="Log traffic to file" HorizontalAlignment="Left" Margin="116,281,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding LogTraffic}" ToolTip="Restart required to take effect"/>
+                <CheckBox Content="Ignore Additional Axes in Status Messages" HorizontalAlignment="Left" Margin="116,301,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding IgnoreAdditionalAxes}" ToolTip="Compatibility with custom GRBL versions which report 4+ axes in status reports"/>
 
-				<CheckBox Content="Preview Toolpath" HorizontalAlignment="Left" Margin="116,107,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding EnableCodePreview}" Height="15" Width="110"/>
-				<CheckBox Content="Send Soft Reset on Escape Key press" HorizontalAlignment="Left" Margin="116,127,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding EnableEscapeSoftReset}" Height="15" Width="213"/>
-			</Grid>
-		</TabItem>
+                <Label Content="Board firmware" HorizontalAlignment="Left" Margin="135,322,0,0" VerticalAlignment="Top" Height="27"/>
+                <ComboBox x:Name="FirmwareType" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="10,324,0,0"  SelectedItem="{util:SettingBinding FirmwareType}" SelectionChanged="FirmwareType_SelectionChanged" Height="23">
+                    <sys:String>Grbl</sys:String>
+                    <sys:String>uCNC</sys:String>
+                </ComboBox>
+            </Grid>
+        </TabItem>
 
-		<TabItem Header="Probing">
-			<Grid>
-				<TextBox Margin="10,10,0,0" Text="{util:SettingBinding ProbeFeed}"/>
-				<Label Content="Probe Plunge Feedrate (mm/min)" HorizontalAlignment="Left" Margin="135,9,0,0" VerticalAlignment="Top"/>
+        <TabItem Header="Viewport">
+            <Grid>
+                <TextBox Margin="10,10,0,0" Text="{util:SettingBinding ViewportArcSplit}"/>
+                <Label Content="preview arc segment length (mm)" HorizontalAlignment="Left" Margin="135,9,0,0" VerticalAlignment="Top" Height="26" Width="188"/>
 
-				<CheckBox Content="Abort on Probe Fail" HorizontalAlignment="Left" Margin="116,40,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding AbortOnProbeFail}"/>
+                <TextBox Margin="10,38,0,0" Text="{util:SettingBinding HeightMapOpacity}"/>
+                <Label Content="height map opacity (0.0 - 1.0)" HorizontalAlignment="Left" Margin="135,37,0,0" VerticalAlignment="Top" Height="26" Width="165"/>
 
-				<TextBox Margin="10,61,0,0" Text="{util:SettingBinding ProbeSafeHeight}"/>
-				<Label Content="Retraction height for large moves (mm)" HorizontalAlignment="Left" Margin="135,60,0,0" VerticalAlignment="Top"/>
+                <TextBox Margin="10,66,0,0" Text="{util:SettingBinding GridThickness}"/>
+                <Label Content="grid thickness (0.1 default)" HorizontalAlignment="Left" Margin="135,65,0,0" VerticalAlignment="Top" Height="26" Width="165"/>
 
-				<TextBox Margin="10,100,0,0" Text="{util:SettingBinding ProbeMinimumHeight}" ToolTip="This height will be added to the height of the last probe point to prevent crashes on highly tilted surfaces"/>
-				<TextBlock Text="Retraction height for short moves (mm)      (the height of the highest neighbouring point is added to this height)" HorizontalAlignment="Left" Margin="137,87,0,0" VerticalAlignment="Top" TextWrapping="WrapWithOverflow" Width="231"/>
+                <CheckBox Content="Preview Toolpath" HorizontalAlignment="Left" Margin="116,107,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding EnableCodePreview}" Height="15" Width="110"/>
+                <CheckBox Content="Send Soft Reset on Escape Key press" HorizontalAlignment="Left" Margin="116,127,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding EnableEscapeSoftReset}" Height="15" Width="213"/>
 
-				<TextBox Margin="10,141,0,0" Text="{util:SettingBinding ProbeMaxDepth}"/>
-				<Label Content="Max Depth (mm)" HorizontalAlignment="Left" Margin="135,140,0,0" VerticalAlignment="Top"/>
+                <Separator Margin="0,10,0,10" />
 
-				<TextBox Margin="10,169,0,0" Text="{util:SettingBinding ProbeXAxisWeight}"/>
-				<Label Content="Probe X-Axis Weight" HorizontalAlignment="Left" Margin="135,168,0,0" VerticalAlignment="Top" ToolTip="Use this value to tell OpenCNCPilot to prefer to move X or Y preferably when probing. This is useful if one of both axes is lighter or faster than the other. Values smaller or greater than 1.0 change the preferred axis, 1.0 means no preferred axis."/>
+                <TextBox Margin="10,190,0,0" Text="{util:SettingBinding MarkerSize}"/>
+                <Label Content="Marker diameter (0.5 default)" HorizontalAlignment="Left" Margin="135,190,0,0" VerticalAlignment="Top" Height="26" Width="165"/>
+            </Grid>
+        </TabItem>
 
-				<CheckBox Content="Auto-Backup HeightMap when complete" HorizontalAlignment="Left" Margin="116,199,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding BackupHeightMap}" ToolTip="Backups are stored in the same folder as OpenCNCPilot.exe"/>
-			</Grid>
-		</TabItem>
+        <TabItem Header="Probing">
+            <Grid>
+                <TextBox Margin="10,10,0,0" Text="{util:SettingBinding ProbeFeed}"/>
+                <Label Content="Probe Plunge Feedrate (mm/min)" HorizontalAlignment="Left" Margin="135,9,0,0" VerticalAlignment="Top"/>
 
-		<TabItem Header="GCode">
-			<Grid>
-				<CheckBox Content="Keep Spindle 'S' Commands" HorizontalAlignment="Left" Margin="116,10,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeIncludeSpindle}" ToolTip="Strip S[XX] from file before sending to machine if not checked"/>
-				<CheckBox Content="Keep Dwell 'G4' Commands" HorizontalAlignment="Left" Margin="116,30,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeIncludeDwell}" ToolTip="Strip G4 P[XX] from file before sending to machine if not checked"/>
-				<CheckBox Content="Keep Program End (M2, M30)" HorizontalAlignment="Left" Margin="116,50,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeIncludeMEnd}" ToolTip="Strip M2/M30 from file before sending to machine if not checked. Default is off since these commands reset offsets from G92."/>
-			</Grid>
-		</TabItem>
-	</TabControl>
+                <CheckBox Content="Abort on Probe Fail" HorizontalAlignment="Left" Margin="116,40,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding AbortOnProbeFail}"/>
+
+                <TextBox Margin="10,61,0,0" Text="{util:SettingBinding ProbeSafeHeight}"/>
+                <Label Content="Retraction height for large moves (mm)" HorizontalAlignment="Left" Margin="135,60,0,0" VerticalAlignment="Top"/>
+
+                <TextBox Margin="10,100,0,0" Text="{util:SettingBinding ProbeMinimumHeight}" ToolTip="This height will be added to the height of the last probe point to prevent crashes on highly tilted surfaces"/>
+                <TextBlock Text="Retraction height for short moves (mm)      (the height of the highest neighbouring point is added to this height)" HorizontalAlignment="Left" Margin="142,87,0,0" VerticalAlignment="Top" TextWrapping="WrapWithOverflow" Width="231"/>
+
+                <TextBox Margin="10,141,0,0" Text="{util:SettingBinding ProbeMaxDepth}"/>
+                <Label Content="Max Depth (mm)" HorizontalAlignment="Left" Margin="135,140,0,0" VerticalAlignment="Top"/>
+
+                <TextBox Margin="10,169,0,0" Text="{util:SettingBinding ProbeXAxisWeight}"/>
+                <Label Content="Probe X-Axis Weight" HorizontalAlignment="Left" Margin="135,168,0,0" VerticalAlignment="Top" ToolTip="Use this value to tell OpenCNCPilot to prefer to move X or Y preferably when probing. This is useful if one of both axes is lighter or faster than the other. Values smaller or greater than 1.0 change the preferred axis, 1.0 means no preferred axis."/>
+
+                <CheckBox Content="Auto-Backup HeightMap when complete" HorizontalAlignment="Left" Margin="116,199,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding BackupHeightMap}" ToolTip="Backups are stored in the same folder as OpenCNCPilot.exe"/>
+
+
+                <Separator HorizontalAlignment="Left" Margin="10,234,0,0" VerticalAlignment="Top" Width="330"/>
+
+                <CheckBox Content="DKW Nachbearbeitungs-Modul aktivieren" 
+                  HorizontalAlignment="Left" 
+                  Margin="116,248,0,0" 
+                  VerticalAlignment="Top" 
+                  IsChecked="{util:SettingBinding ShowDKWModule}" 
+                  ToolTip="Aktiviert die spezialisierte Weichen-Bearbeitung in der rechten Seitenleiste."/>
+
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="GCode">
+            <Grid>
+                <CheckBox Content="Keep Spindle 'S' Commands" HorizontalAlignment="Left" Margin="116,10,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeIncludeSpindle}" ToolTip="Strip S[XX] from file before sending to machine if not checked"/>
+                <CheckBox Content="Keep Dwell 'G4' Commands" HorizontalAlignment="Left" Margin="116,30,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeIncludeDwell}" ToolTip="Strip G4 P[XX] from file before sending to machine if not checked"/>
+                <CheckBox Content="Keep Program End (M2, M30)" HorizontalAlignment="Left" Margin="116,50,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeIncludeMEnd}" ToolTip="Strip M2/M30 from file before sending to machine if not checked. Default is off since these commands reset offsets from G92."/>
+
+                <CheckBox Content="Keep Spindle ON/OFF (M3, M5)" HorizontalAlignment="Left" Margin="116,90,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeIncludeSpindleOnOff}" ToolTip="Keep M3/M5 commands between layers. Uncheck to keep spindle running."/>
+                <CheckBox Content="Keep Tool Change (T1, T2...)" HorizontalAlignment="Left" Margin="116,110,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeIncludeToolChange}" ToolTip="Keep tool change commands. Uncheck if using the same tool for all layers."/>
+                <CheckBox Content="Filter Zero-Length Moves" HorizontalAlignment="Left" Margin="116,130,0,0" VerticalAlignment="Top" IsChecked="{util:SettingBinding GCodeFilterZeroMoves}" ToolTip="Remove redundant moves to the same coordinate to avoid 'zero-length' warnings."/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Joystick / Gamepad">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Communication Timing" FontWeight="Bold" FontSize="14" Margin="0,0,0,5"/>
+                    <Separator Margin="0,0,0,10"/>
+                    <Grid Margin="10,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Height="23" VerticalAlignment="Top" HorizontalContentAlignment="Right"
+                         Text="{util:SettingBinding JoystickDt, UpdateSourceTrigger=LostFocus}" Width="80"/>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="Timing (dt)" FontWeight="Bold" />
+                            <TextBlock Text="Update interval in seconds. Higher values (e.g. 0.15) result in smoother motion but more overrun when releasing the stick." 
+                               TextWrapping="Wrap" Foreground="Gray" FontSize="11"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Gamepad Mapping &amp; Direction" FontWeight="Bold" FontSize="14" Margin="0,0,0,5"/>
+                    <Separator Margin="0,0,0,10"/>
+                    <StackPanel Margin="10,0,0,0">
+                        <CheckBox Content="Swap Sticks (Left/Right)" 
+                          IsChecked="{util:SettingBinding GamepadSwapSticks}" Margin="0,0,0,8"/>
+                        <CheckBox Content="Swap X/Y Axes" 
+                          IsChecked="{util:SettingBinding GamepadSwapXY}" Margin="0,0,0,8"/>
+
+                        <CheckBox Content="Z-Axis on Horizontal Stick (Left/Right instead of Up/Down)" 
+                          IsChecked="{util:SettingBinding GamepadZOnHorizontal}" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Invert Directions:" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <StackPanel Orientation="Horizontal" Margin="10,0,0,0">
+                            <CheckBox Content="X-Axis" IsChecked="{util:SettingBinding GamepadInvertX}" Margin="0,0,20,0"/>
+                            <CheckBox Content="Y-Axis" IsChecked="{util:SettingBinding GamepadInvertY}" Margin="0,0,20,0"/>
+                            <CheckBox Content="Z-Axis" IsChecked="{util:SettingBinding GamepadInvertZ}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
 </Window>
